@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RailBook - Railway Ticket Booking</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-train"></i>
+            RailBook
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#booking">Book Tickets</a>
+            <a href="#services">Services</a>
+            <a href="#bookings">My Bookings</a>
+        </nav>
+
+        <button class="login-btn">
+            <i class="fa-solid fa-user"></i> Login
+        </button>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>
+                Travel Smart.<br>
+                Travel <span>Easy.</span>
+            </h1>
+
+            <p>
+                Book your train tickets with ease.
+                Explore destinations and enjoy your journey.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRAIN BOOKING SECTION -->
+    <section class="booking-section" id="booking">
+
+        <div class="booking-card">
+
+            <h2>
+                <i class="fa-solid fa-ticket"></i>
+                Book Your Train Ticket
+            </h2>
+
+            <div class="booking-form">
+
+                <div class="input-group">
+                    <label for="from">From</label>
+
+                    <select id="from">
+                        <option value="">Select Departure</option>
+                        <option>Delhi</option>
+                        <option>Mumbai</option>
+                        <option>Kolkata</option>
+                        <option>Patna</option>
+                        <option>Bengaluru</option>
+                    </select>
+                </div>
+
+                <div class="swap-icon">
+                    <i class="fa-solid fa-right-left"></i>
+                </div>
+
+                <div class="input-group">
+                    <label for="to">To</label>
+
+                    <select id="to">
+                        <option value="">Select Destination</option>
+                        <option>Delhi</option>
+                        <option>Mumbai</option>
+                        <option>Kolkata</option>
+                        <option>Patna</option>
+                        <option>Bengaluru</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="date">Journey Date</label>
+                    <input type="date" id="date">
+                </div>
+
+                <div class="input-group">
+                    <label for="class">Class</label>
+
+                    <select id="class">
+                        <option value="Sleeper">Sleeper</option>
+                        <option value="3AC">AC 3 Tier</option>
+                        <option value="2AC">AC 2 Tier</option>
+                        <option value="1AC">AC First Class</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button class="search-btn" id="searchBtn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Search Trains
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SERVICES SECTION -->
+    <section class="services" id="services">
+
+        <h2>Why Choose RailBook?</h2>
+
+        <div class="service-container">
+
+            <div class="service-card">
+                <i class="fa-solid fa-chair"></i>
+                <h3>Seat Selection</h3>
+                <p>Select your preferred seats easily.</p>
+            </div>
+
+            <div class="service-card">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>Quick Booking</h3>
+                <p>Book tickets through a simple interface.</p>
+            </div>
+
+            <div class="service-card">
+                <i class="fa-solid fa-ticket"></i>
+                <h3>Easy Reservations</h3>
+                <p>View and manage your reservations.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRAIN RESULTS SECTION -->
+    <section class="results" id="results">
+
+        <h2>Available Trains</h2>
+
+        <div id="trainList"></div>
+
+    </section>
+
+
+    <!-- SEAT SELECTION SECTION -->
+    <section class="seat-section" id="seatSection">
+
+        <div class="seat-container">
+
+            <h2>Select Your Seats</h2>
+
+            <p class="seat-subtitle">
+                Choose your preferred seats for your journey.
+            </p>
+
+            <div class="coach-selection">
+
+                <label for="coach">Select Coach:</label>
+
+                <select id="coach">
+                    <option value="S1">Sleeper - S1</option>
+                    <option value="B1">AC 3 Tier - B1</option>
+                    <option value="A1">AC 2 Tier - A1</option>
+                    <option value="H1">AC First Class - H1</option>
+                </select>
+
+            </div>
+
+            <!-- SEAT LEGEND -->
+            <div class="seat-legend">
+
+                <div>
+                    <span class="legend-box available"></span>
+                    Available
+                </div>
+
+                <div>
+                    <span class="legend-box selected"></span>
+                    Selected
+                </div>
+
+                <div>
+                    <span class="legend-box booked"></span>
+                    Booked
+                </div>
+
+            </div>
+
+            <!-- COACH LAYOUT -->
+            <div class="coach">
+
+                <div class="coach-header">
+                    <i class="fa-solid fa-train"></i>
+                    <span id="coachTitle">Coach S1</span>
+                </div>
+
+                <div id="seatLayout" class="seat-layout"></div>
+
+            </div>
+
+            <!-- SEAT SUMMARY -->
+            <div class="seat-summary">
+
+                <div>
+                    <p>Selected Seats</p>
+                    <h3 id="selectedSeats">None</h3>
+                </div>
+
+                <div>
+                    <p>Total Fare</p>
+                    <h3 id="totalFare">₹0</h3>
+                </div>
+
+            </div>
+
+            <button id="continueBtn" class="continue-btn" disabled>
+                Continue to Passenger Details
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PASSENGER DETAILS SECTION -->
+    <section class="passenger-section" id="passengerSection">
+
+        <div class="passenger-container">
+
+            <h2>
+                <i class="fa-solid fa-users"></i>
+                Passenger Details
+            </h2>
+
+            <p class="passenger-subtitle">
+                Enter details for each selected passenger.
+            </p>
+
+            <!-- PASSENGER FORMS GENERATED BY JAVASCRIPT -->
+            <div id="passengerForms"></div>
+
+
+            <!-- CONTACT DETAILS -->
+            <div class="contact-details">
+
+                <h3>Contact Information</h3>
+
+                <div class="contact-grid">
+
+                    <div class="form-group">
+
+                        <label for="mobile">Mobile Number</label>
+
+                        <input type="tel" id="mobile" placeholder="Enter mobile number" maxlength="10">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input type="email" id="email" placeholder="Enter email address">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOKING SUMMARY -->
+            <div class="passenger-summary">
+
+                <h3>Booking Summary</h3>
+
+                <div class="summary-row">
+                    <span>Train</span>
+                    <strong id="summaryTrain">-</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Journey</span>
+                    <strong id="summaryRoute">-</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Coach</span>
+                    <strong id="summaryCoach">-</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Seats</span>
+                    <strong id="summarySeats">-</strong>
+                </div>
+
+                <div class="summary-row total-row">
+                    <span>Total Fare</span>
+                    <strong id="summaryFare">₹0</strong>
+                </div>
+
+            </div>
+
+            <button class="confirm-btn" id="confirmDetailsBtn">
+                Continue to Booking
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PAYMENT SECTION -->
+    <section class="payment-section" id="paymentSection">
+
+        <div class="payment-container">
+
+            <h2>
+                <i class="fa-solid fa-credit-card"></i>
+                Payment
+            </h2>
+
+            <p class="payment-subtitle">
+                Choose your preferred payment method.
+            </p>
+
+            <div class="payment-methods">
+
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="UPI" checked>
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    UPI
+                </label>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="Card">
+                    <i class="fa-solid fa-credit-card"></i>
+                    Debit / Credit Card
+                </label>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="Net Banking">
+                    <i class="fa-solid fa-building-columns"></i>
+                    Net Banking
+                </label>
+
+            </div>
+
+            <div class="payment-input" id="paymentInput">
+
+                <label for="paymentReference">UPI ID</label>
+
+                <input type="text" id="paymentReference" placeholder="example@upi">
+
+            </div>
+
+            <div class="payment-total">
+                <span>Amount to Pay</span>
+                <h2 id="paymentAmount">₹0</h2>
+            </div>
+
+            <button id="payBtn" class="pay-btn">
+                Pay Now
+                <i class="fa-solid fa-lock"></i>
+            </button>
+
+            <p class="demo-notice">
+                Demo payment only. No real money will be deducted.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- TICKET CONFIRMATION SECTION -->
+    <section class="ticket-section" id="ticketSection">
+
+        <div class="ticket-container">
+
+            <div class="ticket-success">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <h2>Booking Confirmed!</h2>
+
+                <p>Your demo railway ticket has been generated.</p>
+
+            </div>
+
+            <div id="ticketContent"></div>
+
+            <div class="ticket-actions">
+
+                <button id="printTicketBtn">
+                    <i class="fa-solid fa-download"></i>
+                    Download / Print Ticket
+                </button>
+
+                <button id="newBookingBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    New Booking
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MY BOOKINGS SECTION -->
+
+    <!-- MY BOOKINGS SECTION -->
+    <section class="my-bookings" id="bookings">
+
+        <div class="bookings-container">
+
+            <h2>
+                <i class="fa-solid fa-ticket"></i>
+                My Bookings
+            </h2>
+
+            <p>View and manage your railway reservations.</p>
+
+            <!-- SEARCH BOOKING -->
+            <div class="booking-search">
+
+                <input type="text" id="bookingSearch" placeholder="Enter your PNR number">
+
+                <button id="searchBookingBtn" type="button">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search
+                </button>
+
+                <button id="showAllBookingsBtn" type="button">
+                    Show All
+                </button>
+
+            </div>
+
+            <!-- BOOKING LIST -->
+            <div id="bookingList">
+
+                <p>No bookings yet.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-content">
+
+            <h3>
+                <i class="fa-solid fa-train"></i>
+                RailBook
+            </h3>
+
+            <p>Your journey, our priority.</p>
+
+            <p>© 2026 RailBook. Educational Project.</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
